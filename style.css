@@ -1,0 +1,219 @@
+/* JARVIS THEME - style.css */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* ========== BACKGROUND ========== */
+body {
+  background: linear-gradient(135deg, #0a2e38 0%, #001b2e 40%, #002d49 100%);
+  color: #00ffff;
+  text-align: center;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Animated glowing aurora overlay */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    60deg,
+    rgba(0,255,255,0.15),
+    rgba(0,128,255,0.1),
+    rgba(57,255,20,0.08),
+    rgba(0,0,0,0.3)
+  );
+  background-size: 400% 400%;
+  animation: auroraFlow 15s ease infinite;
+  z-index: -2;
+  filter: blur(20px);
+  opacity: 0.8;
+}
+
+@keyframes auroraFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Subtle glass panel */
+body::after {
+  content: "";
+  position: absolute;
+  width: 80%;
+  height: 80%;
+  top: 10%;
+  left: 10%;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(25px);
+  box-shadow: 0 0 40px rgba(0, 255, 255, 0.1);
+  z-index: -1;
+  border: 1px solid rgba(0,255,255,0.1);
+}
+
+/* ========== LOGO ========== */
+#logo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  box-shadow: 0 0 25px #00ffff;
+  margin-bottom: 20px;
+  animation: pulse 3s infinite ease-in-out;
+}
+
+/* ========== TITLES ========== */
+h1 {
+  font-size: 2rem;
+  color: #00ffff;
+  text-shadow: 0 0 15px #00ffff, 0 0 30px #007bff;
+  margin-bottom: 20px;
+}
+
+#name {
+  color: #00bfff;
+}
+
+#va {
+  color: #39ff14;
+}
+
+/* ========== BUTTON ========== */
+#btn {
+  margin-top: 30px;
+  background: transparent;
+  border: 2px solid #00ffff;
+  color: #00ffff;
+  padding: 15px 40px;
+  font-size: 1.1rem;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px #00ffff50;
+}
+
+#btn:hover {
+  background: #00ffff20;
+  box-shadow: 0 0 30px #00ffff;
+  transform: scale(1.05);
+}
+
+#btn img {
+  width: 25px;
+  height: 25px;
+  filter: drop-shadow(0 0 5px #00ffff);
+}
+
+#content {
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+/* ========== LOGO PULSE ========== */
+@keyframes pulse {
+  0% { box-shadow: 0 0 15px #00ffff; }
+  50% { box-shadow: 0 0 40px #00ffff; }
+  100% { box-shadow: 0 0 15px #00ffff; }
+}
+
+/* ========== VOICE REACTIVE CORE ========== */
+#voice {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin-top: 40px;
+  display: none;
+  border-radius: 50%;
+  overflow: visible;
+  animation: float 4s ease-in-out infinite;
+  transition: transform 0.3s ease;
+  filter: drop-shadow(0 0 25px #00ffffaa);
+}
+
+/* Floating motion */
+@keyframes float {
+  0%,100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Inner voice GIF */
+#voice img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  filter: brightness(1.2) contrast(1.2) saturate(1.5);
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* Pulse glow */
+@keyframes pulseGlow {
+  0% { filter: drop-shadow(0 0 10px #00ffff80); }
+  50% { filter: drop-shadow(0 0 35px #00ffff); }
+  100% { filter: drop-shadow(0 0 10px #00ffff80); }
+}
+
+/* Outer rings */
+#voice::before,
+#voice::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.2s ease;
+}
+
+#voice::before {
+  width: 260px;
+  height: 260px;
+  border: 2px dashed rgba(0,255,255,0.5);
+  box-shadow: 0 0 20px rgba(0,255,255,0.4);
+  animation: spin 8s linear infinite;
+}
+
+#voice::after {
+  width: 230px;
+  height: 230px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(0,255,255,0.6) 100deg,
+    transparent 240deg,
+    rgba(57,255,20,0.5) 360deg
+  );
+  filter: blur(10px);
+  animation: spin 6s linear infinite reverse;
+}
+
+/* Rotation */
+@keyframes spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Reactive states */
+#voice.active::before {
+  box-shadow: 0 0 40px rgba(0,255,255,0.9);
+  border-color: rgba(0,255,255,0.9);
+  animation-duration: 3s; /* spin faster */
+}
+
+#voice.active::after {
+  filter: blur(15px) brightness(1.5);
+  animation-duration: 2.5s;
+}
